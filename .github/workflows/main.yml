@@ -1,0 +1,25 @@
+
+name: Online Shopping CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Application
+        run: echo "Building Online Shopping Application"
+
+      - name: Run Tests
+        run: |
+          test -f README.md
+          test -f developer1.txt
+          echo "All tests passed!"
